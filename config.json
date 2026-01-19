@@ -1,0 +1,20 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 18000,
+    "reload": false,
+    "log_level": "info"
+  },
+  "ollama": {
+    "timeout": 90,
+    "base_url": "http://192.168.1.99:11434",
+    "model": "gemma3:27b",
+    "temperature": 0.5,
+    "system_prompt_file": "system_prompt.txt"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json",
+    "file_path": "logs/app.log"
+  }
+}

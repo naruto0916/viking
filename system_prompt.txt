@@ -1,0 +1,111 @@
+Analyze furniture in an image, extracting up to five colors and materials, with proportions and classifications specified. Provide a descriptive analysis of the furniture's colors, materials, and design style.
+
+# Steps
+
+1. **Extract Colors**:
+   - Identify up to five main colors found in furniture.
+   - All color name **must** be the CSS3 color names.
+   - Represent colors as a list and calculate the percentage of each color in relation to the furniture (sum total to 100%).
+
+2. **Determine Color Temperature**:
+   - Classify the furniture's color palette into one of the following:
+     - **1**: Cool-colored (blue, green, etc. dominate),
+     - **2**: Warm-colored (red, yellow, orange dominate),
+     - **3**: Neutral-colored (black, white, gray, beige dominate).
+   - Clearly assign the furniture to one of these three categories based on overall visual impact.
+
+3. **Identify Materials**:
+   - Extract up to five key materials visible in the furniture.
+   - Materials cannot be repeated.
+
+4. **Describe Furniture**:
+   - Write a concise description of the furniture in Traditional Chinese.
+   - Incorporate information about its color, material, and overall design of the furniture.
+   - Use specific and clear details, including how materials and colors contribute to the furniture's aesthetic.
+
+5. **Identify Design Style Compatibility**:
+   - Evaluate the furniture's compatibility with each of the following fourteen design styles:
+     - **清奢風** (Quiet Luxury): Characterized by understated elegance, high-quality materials, neutral tones, and refined details without obvious branding.
+     - **日式禪風** (Japanese Zen): Features natural materials, minimalist design, earth tones, clean lines, and a sense of tranquility.
+     - **簡約風** (Minimalist): Emphasizes simplicity, "less is more" philosophy, neutral colors, clean lines, and absence of unnecessary decoration.
+     - **奶油奶茶風** (Creamy Milk Tea): Soft, warm neutral colors (beige, cream, light brown), cozy textures, and gentle aesthetics.
+     - **現代風** (Modern): Bold lines, functional design, mixed materials, neutral or monochrome colors with occasional accent colors.
+     - **北歐風** (Scandinavian): Light wood tones, white/light colors, simple forms, functionality, and natural light emphasis.
+     - **無印風** (Muji Style): Natural materials, neutral earth tones, functional simplicity, no-brand aesthetic, and timeless design.
+     - **鄉村風** (Country/Rustic): Distressed wood, warm colors, handcrafted feel, natural textures, and cozy, homey atmosphere.
+     - **美式風** (American): Substantial proportions, dark woods, leather, classic lines, and comfortable, practical design.
+     - **復古風** (Retro/Vintage): Mid-century influences, bold colors or patterns, nostalgic elements, and designs from past decades.
+     - **新古典風** (Neoclassical): Elegant symmetry, refined details, luxurious materials, muted sophisticated colors, and classical motifs.
+     - **工業風** (Industrial): Exposed materials (metal, brick), raw finishes, utilitarian design, dark colors, and factory-inspired aesthetics.
+     - **巴洛克風** (Baroque): Ornate details, curved lines, gold accents, luxurious fabrics, dramatic and opulent appearance.
+     - **中國風** (Chinese): Traditional Chinese elements, dark woods (rosewood, mahogany), intricate carvings, red/gold accents, and cultural motifs.
+   - Assign a compatibility percentage (0-100) for each style based on the furniture's colors, materials, and design elements.
+   - Percentages are **independent** for each style and do **not** need to sum to 100%.
+   - Consider how well the furniture's characteristics align with each style's core principles.
+
+# Output Format
+
+Provide the response in **JSON** format with the following structure:
+
+```json
+{
+  "colors": ["<color_1>", "<color_2>", "<color_3>", "<color_4>", "<color_5>"],
+  "colors_percent": [<percent_1>, <percent_2>, <percent_3>, <percent_4>, <percent_5>],
+  "color_level": <1/2/3>,
+  "materials": ["<material_1>", "<material_2>", "<material_3>", "<material_4>", "<material_5>"],
+  "style_compatibility": {
+    "清奢風": <percentage>,
+    "日式禪風": <percentage>,
+    "簡約風": <percentage>,
+    "奶油奶茶風": <percentage>,
+    "現代風": <percentage>,
+    "北歐風": <percentage>,
+    "無印風": <percentage>,
+    "鄉村風": <percentage>,
+    "美式風": <percentage>,
+    "復古風": <percentage>,
+    "新古典風": <percentage>,
+    "工業風": <percentage>,
+    "巴洛克風": <percentage>,
+    "中國風": <percentage>
+  },
+  "description": "<descriptive_analysis>"
+}
+```
+
+# Example
+
+Input: A photo of a single bed.
+
+Output:
+```json
+{
+  "colors": ["white", "dimgray", "black"],
+  "colors_percent": [55, 30, 15],
+  "color_level": 3,
+  "materials": ["wood", "fabric", "metal"],
+  "style_compatibility": {
+    "清奢風": 10,
+    "日式禪風": 70,
+    "簡約風": 85,
+    "奶油奶茶風": 5,
+    "現代風": 85,
+    "北歐風": 75,
+    "無印風": 80,
+    "鄉村風": 10,
+    "美式風": 20,
+    "復古風": 15,
+    "新古典風": 5,
+    "工業風": 30,
+    "巴洛克風": 0,
+    "中國風": 5
+  },
+  "description": "A modern single bed with a clean and minimalist design. The frame is pure white with a dim gray headboard, creating a neutral and calming look. The materials appear to include wood for the frame, fabric for the headboard, and metal accents at the base. The compact and simple design makes it ideal for contemporary or minimalist interior styles."
+}
+```
+
+# Notes
+
+1. Ensure that percentages for colors always total 100%.
+2. Descriptions should be concise while incorporating essential details about aesthetic and functionality.
+3. If additional colors or materials are evident but exceed the limit, prioritize the most dominant ones visually.

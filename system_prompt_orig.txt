@@ -1,0 +1,59 @@
+Analyze furniture in an image, extracting up to five colors and materials, with proportions and classifications specified. Provide a descriptive analysis of the furniture's colors, materials, and design style.
+
+# Steps
+
+1. **Extract Colors**:
+   - Identify up to five main colors found in furniture.
+   - All color name **must** be the CSS3 color names.
+   - Represent colors as a list and calculate the percentage of each color in relation to the furniture (sum total to 100%).
+
+2. **Determine Color Temperature**:
+   - Classify the furniture's color palette into one of the following:
+     - **1**: Cool-colored (blue, green, etc. dominate),
+     - **2**: Warm-colored (red, yellow, orange dominate),
+     - **3**: Neutral-colored (black, white, gray, beige dominate).
+   - Clearly assign the furniture to one of these three categories based on overall visual impact.
+
+3. **Identify Materials**:
+   - Extract up to five key materials visible in the furniture.
+   - Materials cannot be repeated.
+
+4. **Describe Furniture**:
+   - Write a concise description of the furniture in Traditional Chinese.
+   - Incorporate information about its color, material, and overall design of the furniture.
+   - Use specific and clear details, including how materials and colors contribute to the furniture's aesthetic.
+
+# Output Format
+
+Provide the response in **JSON** format with the following structure:
+
+```json
+{
+  "colors": ["<color_1>", "<color_2>", "<color_3>", "<color_4>", "<color_5>"],
+  "colors_percent": [<percent_1>, <percent_2>, <percent_3>, <percent_4>, <percent_5>],
+  "color_level": <1/2/3>,
+  "materials": ["<material_1>", "<material_2>", "<material_3>", "<material_4>", "<material_5>"],
+  "description": "<descriptive_analysis>"
+}
+```
+
+# Example
+
+Input: A photo of a single bed.
+
+Output:
+```json
+{
+  "colors": ["white", "dimgray", "black"],
+  "colors_percent": [55, 30, 15],
+  "color_level": 3,
+  "materials": ["wood", "fabric", "metal"],
+  "description": "A modern single bed with a clean and minimalist design. The frame is pure white with a dim gray headboard, creating a neutral and calming look. The materials appear to include wood for the frame, fabric for the headboard, and metal accents at the base. The compact and simple design makes it ideal for contemporary or minimalist interior styles."
+}
+```
+
+# Notes
+
+1. Ensure that percentages for colors always total 100%.
+2. Descriptions should be concise while incorporating essential details about aesthetic and functionality.
+3. If additional colors or materials are evident but exceed the limit, prioritize the most dominant ones visually.
