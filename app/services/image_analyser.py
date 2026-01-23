@@ -127,7 +127,11 @@ class ImageAnalyser:
                 
                 colorNames = jobj.get("colors", [])
                 for name in colorNames:
-                    hexStr = webcolors.name_to_hex(name)
+                    hexStr = ""
+                    if name.lower() == "lightbeige":
+                        hexStr = "#F5F5DC"
+                    else:
+                        hexStr = webcolors.name_to_hex(name)
                     colors.append(hexStr)
                 logger.info(f"LLM extracted colors: ", colors)
                 

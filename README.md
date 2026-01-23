@@ -1,1 +1,0 @@
-The viking service provide restful APIs.<br>It is convenient to integrate LLM services through standard RESTful calls to achieve required functions during internal development.
